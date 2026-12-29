@@ -1,0 +1,31 @@
+id	type	gold	context	question
+L01	local	1.9	-	How should I name a new version of a subprotocol if it is incompatible with the previous version?
+L02	local	2	-	Must an implementation follow the exact steps of the specified algorithms if a different procedure gives the same result?
+L03	local	3	-	Can a WebSocket URI have a fragment identifier, and how should a literal hash character be escaped?
+L04	local	4.2.2	-	What should the server do if the service identified by the requested resource name is unavailable?
+L05	local	5.2	-	Can a sender use the extended 16-bit payload length field for a 124-byte payload?
+L06	local	5.7	-	How is the word Hello split between the two frames in the fragmented text example?
+L07	local	5.5.3	-	Does an unsolicited Pong used as a heartbeat require a response?
+L08	local	7.2.3	-	What random delay interval is suggested for the first reconnection attempt after an abnormal closure?
+L09	local	11.3.5	-	May the Sec-WebSocket-Version header appear multiple times in an HTTP request or response?
+L10	local	11.6	-	Which registration policies apply to Interim and Standard WebSocket version numbers?
+H01	hierarchical	4	4.1,4.4	How must a client format its initial HTTP Upgrade request, and how can it retry if the server rejects the requested WebSocket version?
+H02	hierarchical	4.2	4.2.1,4.2.2	How should a server handle a malformed opening handshake, and how does it choose a subprotocol for a valid request?
+H03	hierarchical	5	5.2,5.4	How many bits encode the frame opcode, and how do the opcode and FIN bit change across fragments of a binary message?
+H04	hierarchical	5.5	5.5.2,5.5.3	What size and fragmentation limits apply to all control frames, when must a Ping be answered, and what data must the Pong carry?
+H05	hierarchical	6	6.1,6.2	What connection state must a sender check before transmitting a message, and how does the receiver reconstruct its type and data from multiple frames?
+H06	hierarchical	7.1	7.1.3,7.1.4	Which events put a WebSocket connection into the CLOSING and CLOSED states, and when is the shutdown considered clean?
+H07	hierarchical	7.2	7.2.1,7.2.3	What must a client do when the underlying transport disappears unexpectedly, and how should it schedule its reconnection attempts?
+H08	hierarchical	7.4	7.4.1,7.4.2	Which status code signals normal closure, and what range can two applications use for private close codes without registration?
+H09	hierarchical	9	9.1,9.2	Which extensions does this specification define, and how do the client and server negotiate the order of extensions defined elsewhere?
+H10	hierarchical	11	11.4,11.5	What information does IANA record for WebSocket extension names and subprotocol names, and which registration policy applies to each?
+X01	cross-reference	5.5.1	1.4	The closing handshake overview says to reply to a Close frame. Under the detailed rules it cites, may I finish sending my current message first?
+X02	cross-reference	11.5	1.9	The guidance on naming subprotocols recommends registering the name. What information does the cited registry keep for each entry?
+X03	cross-reference	3	4.1	The client handshake requires a request URI matching the resource name. Under the referenced URI rules, how do I build that name if the path is empty but the query is non-empty?
+X04	cross-reference	9.1	4.2.2	The server handshake points to rules for interpreting accepted extensions. If two extensions transform the data, which one runs first?
+X05	cross-reference	5.5.3	5.5.2	The Ping rules refer to a separate description of the reply. If several Pings arrive before I answer, which ones must I acknowledge?
+X06	cross-reference	8.1	5.6	The text frame rules refer elsewhere for errors after reassembly. What must a receiver do if the complete message is invalid UTF-8, and does that rule also apply during the handshake?
+X07	cross-reference	5.4	6.1	The sending procedure allows a series of frames when data is still arriving. Under the cited rules, how should the opcode and FIN bit change across three fragments of a text message?
+X08	cross-reference	7.1.5	7.1.6	The close reason definition refers to an example of disagreement between peers. How can both ends record different status codes even if both Close frames arrive?
+X09	cross-reference	7.1.1	7.2.2	When the server aborts the opening handshake, the cited shutdown procedure calls for closing the connection. How does its Berkeley sockets example achieve a clean TCP shutdown?
+X10	cross-reference	6.2	12	The guide for other specifications refers to a message received event. For a fragmented message, when does that event occur and how are its type and data determined?
